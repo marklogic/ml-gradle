@@ -21,9 +21,11 @@ public class MgmtResponseErrorHandler extends DefaultResponseErrorHandler {
 	protected final Logger logger = LoggerFactory.getLogger(getClass());
 
 	/**
-	 * Allows clients to disable error logging. Typical use case is for when error logging isn't useful and may
-	 * confuse someone looking at the logs into thinking there's an actual problem.
+	 * Deprecated in 6.3 with the intention of removing in 7.0.0.
+	 *
+	 * @deprecated
 	 */
+	@Deprecated(since = "6.3", forRemoval = true)
 	public static boolean errorLoggingEnabled = true;
 
 	@Override

@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+ * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
  */
 package com.marklogic.mgmt.cma;
 
@@ -10,7 +10,6 @@ import com.marklogic.mgmt.AbstractManager;
 import com.marklogic.mgmt.ManageClient;
 import com.marklogic.mgmt.SaveReceipt;
 import com.marklogic.mgmt.util.ObjectMapperFactory;
-import com.marklogic.rest.util.MgmtResponseErrorHandler;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.client.HttpClientErrorException;
@@ -40,14 +39,14 @@ public class ConfigurationManager extends AbstractManager {
 	}
 
 	/**
-	 * Returns true if the CMA endpoint exists. This temporarily disables logging in MgmtResponseErrorHandler so that
-	 * a client doesn't see the 404 error being logged, which could be mistakenly perceived as a real error.
+	 * Returns true if the CMA endpoint exists. The endpoint is available in every MarkLogic version supported by
+	 * ml-app-deployer, so a client error is not expected here. If one does occur, MgmtResponseErrorHandler logs the
+	 * response body before this method returns false.
 	 *
 	 * @return
 	 */
 	public boolean endpointExists() {
 		try {
-			MgmtResponseErrorHandler.errorLoggingEnabled = false;
 			if (logger.isInfoEnabled()) {
 				logger.info("Checking to see if Configuration Management API is available at: " + PATH);
 			}
@@ -56,8 +55,6 @@ public class ConfigurationManager extends AbstractManager {
 			return true;
 		} catch (HttpClientErrorException ex) {
 			return false;
-		} finally {
-			MgmtResponseErrorHandler.errorLoggingEnabled = true;
 		}
 	}
 

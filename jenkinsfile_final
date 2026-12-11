@@ -75,7 +75,11 @@ pipeline {
           export PATH=$GRADLE_USER_HOME:$JAVA_HOME/bin:$PATH
           cd ml-gradle
           cd test-app
-          ../gradlew -i mlDeploy
+          if ! ../gradlew -i mlDeploy; then
+							docker ps -a --filter name=docker-tests-ml-gradle-marklogic-1
+							docker logs --tail 100 docker-tests-ml-gradle-marklogic-1 || true
+							exit 1
+					fi
           cd ..
           # Running these separately to decrease likelihood of connection resets.
           ./gradlew ml-javaclient-util:test || true

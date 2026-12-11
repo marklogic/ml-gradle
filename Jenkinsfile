@@ -9,7 +9,7 @@ pipeline {
         booleanParam(
             name: 'CONFIRM_TEST_PUBLISH',
             defaultValue: false,
-            description: 'Publish test snapshots to the configured global repository'
+            description: 'Publish test snapshots to the global repository'
         )
     }
 
@@ -18,36 +18,50 @@ pipeline {
     }
 
     stages {
-        stage('Check publishing configuration') {
+        stage('Publish test snapshots') {
             steps {
-                writeFile file: 'check-publishing.gradle', text: '''
-                    gradle.projectsEvaluated {
+                script {
+                    if (!params.CONFIRM_TEST_PUBLISH) {
+                        error('Select CONFIRM_TEST_PUBLISH to run this test.')
+                    }
+                }
+
+                writeFile file: 'check-test-publish.gradle', text: '''
+                    gradle.taskGraph.whenReady { graph ->
                         def url = System.getenv('ORG_GRADLE_PROJECT_publishUrl')
                         def user = System.getenv('ORG_GRADLE_PROJECT_mavenUser')
                         def password = System.getenv('ORG_GRADLE_PROJECT_mavenPassword')
+                        def testVersion = System.getenv('TEST_VERSION')
 
-                        if (!url || !user || !password) {
-                            throw new GradleException('URL or credentials are missing')
+                        if (!url || !user || !password || !testVersion) {
+                            throw new GradleException('URL, credentials or test version missing')
                         }
 
-                        [':ml-javaclient-util', ':ml-app-deployer', ':ml-gradle'].each { path ->
-                            def project = gradle.rootProject.findProject(path)
-                            if (project == null) {
-                                throw new GradleException("Project not found: ${path}")
+                        def tasks = graph.allTasks.findAll {
+                            it instanceof org.gradle.api.publish.maven.tasks.PublishToMavenRepository
+                        }
+
+                        def expectedProjects = [
+                            ':ml-javaclient-util',
+                            ':ml-app-deployer',
+                            ':ml-gradle'
+                        ]
+
+                        expectedProjects.each { path ->
+                            if (!tasks.any { it.project.path == path }) {
+                                throw new GradleException("No publish task found for ${path}")
                             }
+                        }
 
-                            def repo = project.publishing.repositories
-                                .withType(org.gradle.api.artifacts.repositories.MavenArtifactRepository)
-                                .findByName('maven')
-
-                            if (repo == null || repo.url == null ||
-                                repo.url.toString().replaceAll('/+$', '') != url.replaceAll('/+$', '') ||
+                        tasks.each { task ->
+                            def repo = task.repository
+                            if (repo.url.toString().replaceAll('/+$', '') != url.replaceAll('/+$', '') ||
                                 repo.credentials.username != user ||
-                                repo.credentials.password != password) {
-                                throw new GradleException("Configuration mismatch: ${path}")
+                                repo.credentials.password != password ||
+                                task.publication.version != testVersion) {
+                                throw new GradleException("Test configuration mismatch: ${task.path}")
                             }
-
-                            println "Configuration matches: ${path}"
+                            println "Verified: ${task.path}"
                         }
                     }
                 '''
@@ -67,10 +81,16 @@ pipeline {
                             : "${ORG_GRADLE_PROJECT_mavenPassword:?Maven password is missing}"
 
                             export PATH="$JAVA_HOME/bin:$PATH"
-                            GRADLE_USER_HOME="$(mktemp -d "$WORKSPACE/gradle-check-${BUILD_NUMBER}-XXXXXX")"
+                            GRADLE_USER_HOME="$(mktemp -d "$WORKSPACE/gradle-publish-${BUILD_NUMBER}-XXXXXX")"
                             export GRADLE_USER_HOME
 
-                            ./gradlew --no-daemon -I "$WORKSPACE/check-publishing.gradle" help
+                            TEST_VERSION="0.0.0-jenkins-test-$(cat /proc/sys/kernel/random/uuid)-SNAPSHOT"
+                            export TEST_VERSION
+                            echo "Test version: $TEST_VERSION"
+
+                            ./gradlew --no-daemon \
+                                -I "$WORKSPACE/check-test-publish.gradle" \
+                                -Pversion="$TEST_VERSION" clean publish
                         '''
                     }
                 }

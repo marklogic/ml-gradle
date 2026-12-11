@@ -38,7 +38,7 @@ def tearDownDocker() {
 }
 
 pipeline {
-  agent {label 'devExpLinuxPool'}
+  agent {label 'ml-r8-clt03'}
 
   parameters {
     booleanParam(name: 'ONLY_PUBLISH', defaultValue: false, description: 'Skip tests and only run publish stage')

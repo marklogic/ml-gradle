@@ -1,5 +1,7 @@
 @Library('shared-libraries') _
 
+def publishGradleHome = null
+
 def getJavaHomePath() {
 	if (env.JAVA_VERSION == "JAVA25") {
 		return "/home/builder/java/jdk-25.0.1"
@@ -56,7 +58,6 @@ pipeline {
   }
 
   stages {
-
     stage('tests') {
       when {
         expression { params.ONLY_PUBLISH == false }
@@ -89,22 +90,53 @@ pipeline {
 			}
     }
 
-    stage('publish'){
-      agent {label 'devExpLinuxPool'}
-			when {
-      	branch 'dev'
+    stage('publish') {
+      agent { label 'devExpLinuxPool' }
+      when {
+        branch 'dev'
       }
-      steps{
-      	sh label:'publish', script: '''#!/bin/bash
-        	export JAVA_HOME=$JAVA_HOME_DIR;
-          export GRADLE_USER_HOME=$WORKSPACE/$GRADLE_DIR;
-          export PATH=$GRADLE_USER_HOME:$JAVA_HOME/bin:$PATH;
-          rm -rf $GRADLE_USER_HOME || true;
-          cd ml-gradle;
-          ./gradlew clean;
-          cp ~/.gradle/gradle.properties $GRADLE_USER_HOME/;
-          ./gradlew publish
-        '''
+      steps {
+        script {
+          publishGradleHome = sh(
+            script: 'mktemp -d "$WORKSPACE/gradle-publish-XXXXXXXXXX"',
+            returnStdout: true
+          ).trim()
+
+          withEnv(["GRADLE_USER_HOME=${publishGradleHome}"]) {
+            withCredentials([usernamePassword(
+              credentialsId: 'ml-maven-artifactory-publish',
+              usernameVariable: 'ORG_GRADLE_PROJECT_mavenUser',
+              passwordVariable: 'ORG_GRADLE_PROJECT_mavenPassword'
+            )]) {
+              sh label: 'publish', script: '''#!/bin/bash
+                set -e
+                set +x
+
+                : "${ORG_GRADLE_PROJECT_publishUrl:?Global publish URL is missing}"
+                : "${ORG_GRADLE_PROJECT_mavenUser:?Maven username is missing}"
+                : "${ORG_GRADLE_PROJECT_mavenPassword:?Maven password is missing}"
+
+                export JAVA_HOME="$JAVA_HOME_DIR"
+                export PATH="$GRADLE_USER_HOME:$JAVA_HOME/bin:$PATH"
+
+                cd ml-gradle
+                ./gradlew --no-daemon clean
+                ./gradlew --no-daemon publish
+              '''
+            }
+          }
+        }
+      }
+      post {
+        always {
+          script {
+            if (publishGradleHome) {
+              withEnv(["PUBLISH_GRADLE_HOME=${publishGradleHome}"]) {
+                sh 'rm -rf -- "$PUBLISH_GRADLE_HOME"'
+              }
+            }
+          }
+        }
       }
     }
   }

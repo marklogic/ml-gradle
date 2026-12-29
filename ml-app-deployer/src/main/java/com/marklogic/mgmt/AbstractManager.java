@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+ * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
  */
 package com.marklogic.mgmt;
 
@@ -88,7 +88,7 @@ public class AbstractManager extends LoggingObject {
 	}
 
 	protected void logRequestBodyToAssistWithDebugging(String httpMethod, String path, String payload) {
-		if (!payloadContainsSensitiveValues(payload)) {
+		if (payloadContainsSensitiveValues(payload)) {
 			logger.error(format("Error occurred while sending %s request to %s; not logging request body to avoid leaking sensitive values.",
 				httpMethod, path));
 		} else {
@@ -97,12 +97,17 @@ public class AbstractManager extends LoggingObject {
 		}
 	}
 
-	protected boolean payloadContainsSensitiveValues(String payload) {
-		// pkey is a common field name for private keys in requests to the MarkLogic Manage API.
-		return payload != null && (payload.contains("\"pkey\"") ||
+	protected static boolean payloadContainsSensitiveValues(String payload) {
+		// Errs on the side of assuming a sensitive value is present based on specific strings. Does not attempt to
+		// parse the payload to determine if a sensitive field is actually present by accounting for the format, which
+		// would necessarily need to account for XML namespace prefixes.
+		return payload != null && (payload.contains("pkey") ||
 			payload.contains("PRIVATE KEY") ||
-			payload.contains("\"password\"") ||
-			payload.contains("\"passphrase\"")
+			payload.contains("password") ||
+			payload.contains("passphrase") ||
+			payload.contains("secret-key") ||
+			payload.contains("storage-key") ||
+			payload.contains("\\u")
 		);
 	}
 }

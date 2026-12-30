@@ -15,10 +15,12 @@ import com.marklogic.mgmt.admin.AdminManager
 import org.gradle.api.DefaultTask
 import org.gradle.api.GradleException
 import org.gradle.api.tasks.Internal
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Base class that provides easy access to all of the resources setup by MarkLogicPlugin.
  */
+@DisableCachingByDefault(because = "Base task with no outputs to cache")
 class MarkLogicTask extends DefaultTask {
 
 	@Internal

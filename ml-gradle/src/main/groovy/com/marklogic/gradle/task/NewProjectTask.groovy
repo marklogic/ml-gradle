@@ -5,7 +5,9 @@ package com.marklogic.gradle.task
 
 import com.marklogic.appdeployer.scaffold.ScaffoldGenerator
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Creates project files from interactive input")
 class NewProjectTask extends MarkLogicTask {
 
 	@TaskAction

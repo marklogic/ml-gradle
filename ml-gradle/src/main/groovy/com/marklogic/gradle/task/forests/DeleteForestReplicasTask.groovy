@@ -7,11 +7,13 @@ import com.marklogic.appdeployer.command.forests.ConfigureForestReplicasCommand
 import com.marklogic.gradle.task.AbstractConfirmableTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Task for invoking "undo" on an instance of ConfigureForestReplicasCommand. The command is exposed as a task
  * attribute so that its map of forest names and replica counts and be configured easily in a Gradle build file.
  */
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeleteForestReplicasTask extends AbstractConfirmableTask {
 
 	@Input

@@ -15,11 +15,13 @@ import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.GradleException
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * The "client" field in this task allows a user to provide a custom DatabaseClient while declaring an instance of
  * this task in a Gradle build file.
  */
+@DisableCachingByDefault(because = "Base task with no outputs to cache")
 class DataMovementTask extends MarkLogicTask {
 
 	@Input

@@ -7,7 +7,9 @@ import com.marklogic.appdeployer.command.ResourceFileManagerImpl
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Deletes a local timestamps file")
 class DeleteResourceTimestampsFileTask extends MarkLogicTask {
 
 	@Input

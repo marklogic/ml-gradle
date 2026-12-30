@@ -8,12 +8,14 @@ import com.marklogic.xcc.SecurityOptions
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.gradle.xcc.XccHelper
 
 /**
  * Simple task for easing the execution of ad hoc XQuery.
  */
+@DisableCachingByDefault(because = "Executes user code on a live MarkLogic server")
 class XccTask extends MarkLogicTask {
 
 	@Input

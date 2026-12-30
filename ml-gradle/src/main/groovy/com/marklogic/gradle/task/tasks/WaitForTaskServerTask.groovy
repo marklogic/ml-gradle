@@ -8,10 +8,12 @@ import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Waits until the task server has no requests in progress.
  */
+@DisableCachingByDefault(because = "Waits for the MarkLogic task server to finish active requests")
 class WaitForTaskServerTask extends MarkLogicTask {
 
 	@Input

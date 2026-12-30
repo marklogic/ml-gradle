@@ -7,11 +7,13 @@ import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * "User schemas" is intended to be any documents in a schemas database that are loaded by a user as opposed to those
  * created via the deployment of resources such as temporal collections and view schemas.
  */
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeleteUserSchemasTask extends MarkLogicTask {
 
 	@Input

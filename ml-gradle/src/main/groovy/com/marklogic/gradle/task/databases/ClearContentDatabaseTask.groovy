@@ -5,7 +5,9 @@ package com.marklogic.gradle.task.databases
 
 import com.marklogic.gradle.task.AbstractConfirmableTask
 import com.marklogic.mgmt.resource.databases.DatabaseManager
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class ClearContentDatabaseTask extends AbstractConfirmableTask {
 
 	@Override

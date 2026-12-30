@@ -7,7 +7,9 @@ import com.marklogic.client.DatabaseClient
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Executes user code on a live MarkLogic server")
 class ServerEvalTask extends MarkLogicTask {
 
 	@Input

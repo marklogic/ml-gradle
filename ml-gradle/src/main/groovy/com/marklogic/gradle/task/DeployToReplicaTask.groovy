@@ -9,9 +9,11 @@ import com.marklogic.appdeployer.impl.SimpleAppDeployer
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import java.util.function.Supplier
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeployToReplicaTask extends MarkLogicTask {
 
 	@Input

@@ -9,10 +9,12 @@ import com.marklogic.mgmt.resource.databases.DatabaseManager
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Provides a "Command" property so that Data Hub can override how this task works without replacing it.
  */
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class ClearModulesDatabaseTask extends MarkLogicTask {
 
 	@Input

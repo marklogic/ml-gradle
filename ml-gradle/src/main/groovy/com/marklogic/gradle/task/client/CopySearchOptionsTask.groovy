@@ -8,11 +8,13 @@ import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Addresses a problem common to DHF options where search options are loaded via the final server and thus only
  * available via that server, but a user would like to use them via the staging server too.
  */
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class CopySearchOptionsTask extends MarkLogicTask {
 
 	@Input

@@ -6,9 +6,11 @@ package com.marklogic.gradle.task.client
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.gradle.task.MarkLogicTask
 
+@DisableCachingByDefault(because = "Creates editable files in the project source tree")
 class CreateResourceTask extends AbstractModuleCreationTask {
 
     final static String SJS_RESOURCE_TEMPLATE =

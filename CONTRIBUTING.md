@@ -13,6 +13,10 @@ either install that or follow the guidelines set in the file.
 
 ## How to test ml-gradle changes
 
+Run `./gradlew :ml-gradle:validatePlugins` to validate task types without a MarkLogic server. Gradle checks each
+task class separately, including subclasses. For tasks that must run against a live server or have other side effects,
+use `@DisableCachingByDefault(because = "...")` and explain why restoring cached outputs would not suffice.
+
 In order to test ml-gradle as a Gradle plugin, you need to build it and publish it to your local 
 Maven repository (~/.m2) and then reference it in a separate Gradle file. The `./examples` directory in this
 project has many projects that you can use for testing out your change to ml-gradle, with the 

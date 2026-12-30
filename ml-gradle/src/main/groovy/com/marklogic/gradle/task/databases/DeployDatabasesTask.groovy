@@ -4,9 +4,11 @@
 package com.marklogic.gradle.task.databases
 
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.gradle.task.MarkLogicTask
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeployDatabasesTask extends MarkLogicTask {
 
     @TaskAction

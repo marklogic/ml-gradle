@@ -7,7 +7,9 @@ import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeleteCollectionTask extends MarkLogicTask {
 
 	@Input

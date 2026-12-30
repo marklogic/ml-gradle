@@ -8,6 +8,7 @@ import com.marklogic.appdeployer.command.forests.ForestPlanner
 import com.marklogic.gradle.task.MarkLogicTask
 import com.marklogic.mgmt.api.forest.Forest
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * This is only intended for use when creating forests via properties. The goal is to look at the properties defined by
@@ -15,6 +16,7 @@ import org.gradle.api.tasks.TaskAction
  * via payloads instead of properties, the expectation is that a user can simply look at what forests already exist and
  * compare those to the files in their project.
  */
+@DisableCachingByDefault(because = "Previews changes against the current MarkLogic server state")
 class PrintForestPlanTask extends MarkLogicTask {
 
 	@TaskAction

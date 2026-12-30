@@ -7,7 +7,9 @@ import com.marklogic.appdeployer.scaffold.DefaultResourceWriter
 import com.marklogic.gradle.task.MarkLogicTask
 import com.marklogic.mgmt.api.Resource
 import com.marklogic.mgmt.template.TemplateBuilder
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Base task with no outputs to cache")
 class NewResourceTask extends MarkLogicTask {
 
 	/**

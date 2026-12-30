@@ -8,6 +8,7 @@ import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.JavaExec
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import java.lang.reflect.Modifier
 
@@ -16,6 +17,7 @@ import java.lang.reflect.Modifier
  * Gradle will create a concrete subclass of this task at runtime, and the @Inject annotation is used to indicate that the constructor should be used for dependency injection.
  * https://docs.gradle.org/current/userguide/implementing_custom_tasks.html#task_implementation_by_extending_defaulttask
  */
+@DisableCachingByDefault(because = "Runs a CoRB job against a live MarkLogic database")
 abstract class CorbTask extends JavaExec {
 
 	@Input

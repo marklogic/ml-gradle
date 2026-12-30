@@ -4,7 +4,9 @@
 package com.marklogic.gradle.task
 
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Prints information to the console without producing files")
 class PrintTokensTask extends MarkLogicTask {
 
 	@TaskAction

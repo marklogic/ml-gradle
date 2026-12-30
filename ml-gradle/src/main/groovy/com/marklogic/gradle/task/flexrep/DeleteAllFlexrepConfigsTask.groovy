@@ -4,10 +4,12 @@
 package com.marklogic.gradle.task.flexrep
 
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.gradle.task.MarkLogicTask
 import com.marklogic.mgmt.resource.flexrep.ConfigManager
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeleteAllFlexrepConfigsTask extends MarkLogicTask {
 
     @TaskAction

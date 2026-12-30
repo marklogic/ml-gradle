@@ -9,6 +9,7 @@ import com.marklogic.mgmt.ManageClient
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Waits until MarkLogic is ready by using ConnectionChecker to verify management API connectivity.
@@ -16,6 +17,7 @@ import org.gradle.api.tasks.TaskAction
  * Uses ManageClient instead of DatabaseClient because ManageClient calls will continue to fail
  * until MarkLogic is truly ready, whereas DatabaseClient ping operations can succeed prematurely.
  */
+@DisableCachingByDefault(because = "Waits for a live MarkLogic server to become ready")
 class WaitTillReadyTask extends MarkLogicTask {
 
 	@Input

@@ -7,7 +7,9 @@ import com.marklogic.client.DatabaseClient
 import com.marklogic.client.ext.qconsole.impl.DefaultWorkspaceManager
 import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Exports the current state of a MarkLogic server")
 class ExportWorkspacesTask extends MarkLogicTask {
 
 	@TaskAction

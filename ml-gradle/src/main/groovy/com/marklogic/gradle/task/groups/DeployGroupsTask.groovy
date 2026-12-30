@@ -4,10 +4,12 @@
 package com.marklogic.gradle.task.groups
 
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.appdeployer.command.Command
 import com.marklogic.gradle.task.MarkLogicTask
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeployGroupsTask extends MarkLogicTask {
 
     @TaskAction

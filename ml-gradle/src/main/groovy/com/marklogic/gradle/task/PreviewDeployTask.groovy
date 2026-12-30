@@ -12,12 +12,14 @@ import com.marklogic.appdeployer.impl.SimpleAppDeployer
 import com.marklogic.mgmt.util.ObjectMapperFactory
 import com.marklogic.rest.util.PreviewInterceptor
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Extends DeployAppTask and applies an instance of PreviewInterceptor to the RestTemplate objects associated with
  * the ManageClient created by MarkLogicPlugin. Because of this extension, a user can use the "ignore" property
  * supported by the parent class to ignore any commands that cause issues with doing a preview.
  */
+@DisableCachingByDefault(because = "Previews changes against the current MarkLogic server state")
 class PreviewDeployTask extends DeployAppTask {
 
 	@TaskAction

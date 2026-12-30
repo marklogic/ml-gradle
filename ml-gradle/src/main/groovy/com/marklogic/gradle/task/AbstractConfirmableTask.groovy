@@ -5,12 +5,14 @@ package com.marklogic.gradle.task
 
 import org.gradle.api.GradleException
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Parent class for tasks that benefit from some confirmation in the way of requiring a property named "confirm" to be
  * set to "true". Tasks that can benefit from this simply need to extend this and implement the
  * "executeIfConfirmed" method.
  */
+@DisableCachingByDefault(because = "Requires explicit confirmation for each operation")
 abstract class AbstractConfirmableTask extends MarkLogicTask {
 
 	@TaskAction

@@ -12,11 +12,13 @@ import org.gradle.api.file.ArchiveOperations
 import org.gradle.api.file.DuplicatesStrategy
 import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Purpose of this task is to unzip each restApi dependency to the build directory and then register the path of each
  * unzipped directory in AppConfig.modulePaths.
  */
+@DisableCachingByDefault(because = "Registers extracted bundle paths in the current build's AppConfig")
 abstract class PrepareBundlesTask extends MarkLogicTask {
 
 	@Inject

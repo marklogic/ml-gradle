@@ -6,7 +6,9 @@ package com.marklogic.gradle.task
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Deletes a local timestamps file")
 class DeleteModuleTimestampsFileTask extends MarkLogicTask {
 
 	@Input

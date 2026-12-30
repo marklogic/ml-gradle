@@ -4,10 +4,12 @@
 package com.marklogic.gradle.task.alert
 
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.gradle.task.MarkLogicTask
 import com.marklogic.mgmt.resource.alert.AlertConfigManager
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeleteAllAlertConfigsTask extends MarkLogicTask {
 
     @TaskAction

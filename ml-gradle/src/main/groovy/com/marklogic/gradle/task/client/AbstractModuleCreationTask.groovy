@@ -4,7 +4,9 @@
 package com.marklogic.gradle.task.client
 
 import com.marklogic.gradle.task.MarkLogicTask
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Base task with no outputs to cache")
 class AbstractModuleCreationTask extends MarkLogicTask{
 
 	/**

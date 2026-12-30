@@ -5,7 +5,9 @@ package com.marklogic.gradle.task.roxy
 
 import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.Internal
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Base task with no outputs to cache")
 class RoxyTask extends MarkLogicTask {
 
 	@Internal

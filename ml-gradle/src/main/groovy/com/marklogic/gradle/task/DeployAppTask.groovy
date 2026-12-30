@@ -5,7 +5,9 @@ package com.marklogic.gradle.task
 
 import com.marklogic.appdeployer.impl.SimpleAppDeployer
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeployAppTask extends MarkLogicTask {
 
 	/**

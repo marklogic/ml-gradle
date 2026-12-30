@@ -6,7 +6,9 @@ package com.marklogic.gradle.task.test
 import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.Internal
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Creates editable files in the project source tree")
 class GenerateUnitTestSuiteTask extends MarkLogicTask {
 
 	abstract class GenerateTestSuite {

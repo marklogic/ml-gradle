@@ -46,4 +46,7 @@ dependencies {
 
 	// Gradle will alter this to use the ml-javaclient-util project in this repository.
 	testImplementation "com.marklogic:marklogic-junit5:2.0.0"
+
+	// For asserting on log messages.
+	testImplementation "io.github.hakky54:logcaptor:2.13.1"
 }

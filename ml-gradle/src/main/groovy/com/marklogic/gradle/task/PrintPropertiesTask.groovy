@@ -7,7 +7,9 @@ import com.marklogic.appdeployer.DefaultAppConfigFactory
 import com.marklogic.mgmt.DefaultManageConfigFactory
 import com.marklogic.mgmt.admin.DefaultAdminConfigFactory
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Prints information to the console without producing files")
 class PrintPropertiesTask extends MarkLogicTask {
 
 	@TaskAction

@@ -6,9 +6,11 @@ package com.marklogic.gradle.task.admin
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction;
+import org.gradle.work.DisableCachingByDefault;
 
 import com.marklogic.gradle.task.MarkLogicTask;
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class InitTask extends MarkLogicTask {
 
 	@Input

@@ -6,7 +6,9 @@ package com.marklogic.gradle.task.tasks
 import com.marklogic.gradle.task.MarkLogicTask
 import com.marklogic.mgmt.resource.tasks.TaskManager
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeleteAllTasksTask extends MarkLogicTask {
 
     @TaskAction

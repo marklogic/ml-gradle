@@ -4,9 +4,11 @@
 package com.marklogic.gradle.task.mimetypes
 
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.gradle.task.MarkLogicTask
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class DeployMimetypesTask extends MarkLogicTask {
 
     @TaskAction

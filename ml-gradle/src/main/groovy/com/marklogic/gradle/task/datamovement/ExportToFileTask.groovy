@@ -5,7 +5,9 @@ package com.marklogic.gradle.task.datamovement
 
 import com.marklogic.client.ext.datamovement.job.ExportToFileJob
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Exports the current state of a MarkLogic server")
 class ExportToFileTask extends DataMovementTask {
 
 	@TaskAction

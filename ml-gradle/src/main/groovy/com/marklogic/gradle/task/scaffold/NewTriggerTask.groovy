@@ -7,7 +7,9 @@ package com.marklogic.gradle.task.scaffold
 import com.marklogic.mgmt.template.trigger.TriggerTemplateBuilder
 import org.gradle.api.GradleException
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Creates editable files in the project source tree")
 class NewTriggerTask extends NewResourceTask {
 
 	@TaskAction

@@ -4,11 +4,13 @@
 package com.marklogic.gradle.task.roxy
 
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Does some hacky string parsing to try to convert custom build steps in the Roxy app_specific.rb file into custom
  * Gradle tasks.
  */
+@DisableCachingByDefault(because = "Migrates files into an existing project")
 class RoxyMigrateBuildStepsTask extends RoxyTask {
 
 	@TaskAction

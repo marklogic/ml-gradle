@@ -4,12 +4,14 @@
 package com.marklogic.gradle.task
 
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.appdeployer.AppDeployer
 import com.marklogic.appdeployer.command.Command
 import com.marklogic.appdeployer.command.UndoableCommand
 import com.marklogic.appdeployer.impl.SimpleAppDeployer
 
+@DisableCachingByDefault(because = "Prints information to the console without producing files")
 class PrintCommandsTask extends MarkLogicTask {
 
     @TaskAction

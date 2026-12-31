@@ -3,6 +3,9 @@
  */
 package com.marklogic.gradle.task
 
+import org.gradle.work.DisableCachingByDefault
+
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class UndeployAppTask extends AbstractConfirmableTask {
 
 	@Override

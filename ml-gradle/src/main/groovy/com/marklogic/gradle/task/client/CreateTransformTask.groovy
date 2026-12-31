@@ -8,7 +8,9 @@ import com.marklogic.gradle.task.client.generator.TransformGeneratorFactory
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Creates editable files in the project source tree")
 class CreateTransformTask extends AbstractModuleCreationTask {
 
 	@Input

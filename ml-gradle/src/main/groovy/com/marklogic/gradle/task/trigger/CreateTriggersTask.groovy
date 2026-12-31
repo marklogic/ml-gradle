@@ -6,6 +6,7 @@ package com.marklogic.gradle.task.trigger
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 import com.marklogic.gradle.task.MarkLogicTask;
 import com.marklogic.gradle.xcc.XccHelper
@@ -14,6 +15,7 @@ import com.marklogic.gradle.xcc.XccHelper
  * This is only needed for MarkLogic 8.0-3 and earlier - 8.0-4 supports triggers via the Management API. It's also
  * mis-named a bit - you can only create/recreate a single trigger with it.
  */
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class CreateTriggersTask extends MarkLogicTask {
 
 	@Input

@@ -11,6 +11,7 @@ import javax.inject.Inject
 import org.gradle.api.logging.Logger
 import org.gradle.api.logging.Logging
 import org.gradle.api.tasks.*
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * As of version 4.3.1, this no longer uses "@Delegate" and an instance of MlcpBean, which no longer works in Gradle 7.
@@ -29,6 +30,7 @@ import org.gradle.api.tasks.*
  * https://docs.gradle.org/current/userguide/implementing_custom_tasks.html#task_implementation_by_extending_defaulttask
  * 
  */
+@DisableCachingByDefault(because = "Transfers data to or from a live MarkLogic database")
 abstract class MlcpTask extends JavaExec {
 
 	@Input String command = "IMPORT"

@@ -7,7 +7,9 @@ import com.marklogic.gradle.task.MarkLogicTask
 import com.marklogic.mgmt.api.API
 import com.marklogic.mgmt.api.group.Group
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class SetTraceEventsTask extends MarkLogicTask {
 
 	@TaskAction

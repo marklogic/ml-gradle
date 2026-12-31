@@ -12,7 +12,9 @@ import com.marklogic.mgmt.selector.PropertiesResourceSelector
 import com.marklogic.mgmt.selector.RegexResourceSelector
 import com.marklogic.mgmt.selector.ResourceSelector
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Exports the current state of a MarkLogic server")
 class ExportResourcesTask extends MarkLogicTask {
 
 	@TaskAction

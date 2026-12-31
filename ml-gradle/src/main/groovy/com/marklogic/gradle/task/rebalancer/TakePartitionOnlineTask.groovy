@@ -7,7 +7,9 @@ import com.marklogic.gradle.task.MarkLogicTask
 import com.marklogic.mgmt.resource.rebalancer.PartitionManager
 import org.gradle.api.GradleException
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class TakePartitionOnlineTask extends MarkLogicTask {
 
 	@TaskAction

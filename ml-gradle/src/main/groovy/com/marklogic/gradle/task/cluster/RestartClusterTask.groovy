@@ -7,7 +7,9 @@ import com.marklogic.gradle.task.MarkLogicTask
 import com.marklogic.mgmt.ManageClient
 import com.marklogic.mgmt.resource.clusters.ClusterManager
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class RestartClusterTask extends MarkLogicTask {
 
 	@TaskAction

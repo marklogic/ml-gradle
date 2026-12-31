@@ -7,10 +7,12 @@ import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Intended to simplify calling a custom resource - e.g. something under /v1/resources/(resourceName).
  */
+@DisableCachingByDefault(because = "Calls a REST resource on a live MarkLogic server")
 class CallResourceTask extends MarkLogicTask {
 
 	@Input @Optional

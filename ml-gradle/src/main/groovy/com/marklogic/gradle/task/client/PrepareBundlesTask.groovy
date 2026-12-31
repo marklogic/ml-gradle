@@ -1,21 +1,31 @@
 /*
- * Copyright (c) 2015-2025 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
+ * Copyright (c) 2015-2026 Progress Software Corporation and/or its subsidiaries or affiliates. All Rights Reserved.
  */
 package com.marklogic.gradle.task.client
 
 import com.marklogic.appdeployer.ConfigDir
 import com.marklogic.gradle.task.MarkLogicTask
+import javax.inject.Inject
 import org.apache.commons.io.FileUtils
 import org.gradle.api.artifacts.Configuration
-import org.gradle.api.internal.project.DefaultAntBuilder
-import org.gradle.api.internal.project.ant.AntLoggingAdapter
+import org.gradle.api.file.ArchiveOperations
+import org.gradle.api.file.DuplicatesStrategy
+import org.gradle.api.file.FileSystemOperations
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Purpose of this task is to unzip each restApi dependency to the build directory and then register the path of each
  * unzipped directory in AppConfig.modulePaths.
  */
-class PrepareBundlesTask extends MarkLogicTask {
+@DisableCachingByDefault(because = "Registers extracted bundle paths in the current build's AppConfig")
+abstract class PrepareBundlesTask extends MarkLogicTask {
+
+	@Inject
+	protected abstract ArchiveOperations getArchiveOperations()
+
+	@Inject
+	protected abstract FileSystemOperations getFileSystemOperations()
 
 	@TaskAction
 	void prepareBundles() {
@@ -39,18 +49,12 @@ class PrepareBundlesTask extends MarkLogicTask {
 				}
 				bundleDir.mkdirs()
 
-				// Constructing a DefaultAntBuilder seems to avoid Xerces-related classpath issues
-				// The DefaultAntBuilder constructor changed between Gradle 2.13 and 2.14, and we want
-				// to support both, so we try the 2.14 approach first and then 2.13
-				def ant = null
-				try {
-					ant = new DefaultAntBuilder(getProject(), new AntLoggingAdapter())
-				} catch (Exception ex) {
-					ant = new DefaultAntBuilder(getProject())
-				}
-
 				for (f in config.files) {
-					ant.unzip(src: f, dest: bundleDir, overwrite: "true")
+					getFileSystemOperations().copy {
+						from(getArchiveOperations().zipTree(f))
+						into(bundleDir)
+						duplicatesStrategy = DuplicatesStrategy.INCLUDE
+					}
 				}
 
 				List<ConfigDir> configDirs = getAppConfig().getConfigDirs()

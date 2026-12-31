@@ -5,7 +5,9 @@ package com.marklogic.gradle.task.datamovement
 
 import com.marklogic.client.ext.datamovement.job.AddCollectionsJob
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Modifies the state of a MarkLogic server")
 class AddCollectionsTask extends DataMovementTask {
 
 	@TaskAction

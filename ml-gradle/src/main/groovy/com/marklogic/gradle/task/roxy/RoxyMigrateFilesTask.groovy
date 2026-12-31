@@ -7,7 +7,9 @@ import org.apache.commons.io.FileUtils
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Migrates files into an existing project")
 class RoxyMigrateFilesTask extends RoxyTask {
 
 	@Input

@@ -16,6 +16,7 @@ import com.marklogic.gradle.task.MarkLogicTask
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 import org.springframework.core.io.Resource
 
 import java.util.function.Consumer
@@ -27,6 +28,7 @@ import java.util.function.Consumer
  * Depends on an instance of LoadModulesCommand being in the Gradle Project, which should have been placed there by
  * MarkLogicPlugin. This prevents this class from having to know how to construct a ModulesLoader.
  */
+@DisableCachingByDefault(because = "Continuously loads changed modules into MarkLogic")
 class WatchTask extends MarkLogicTask {
 
 	@Input

@@ -6,7 +6,9 @@ package com.marklogic.gradle.task
 import com.marklogic.appdeployer.command.TestConnectionsCommand
 import org.gradle.api.GradleException
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
+@DisableCachingByDefault(because = "Checks live connections to MarkLogic")
 class TestConnectionsTask extends MarkLogicTask {
 
 	@TaskAction

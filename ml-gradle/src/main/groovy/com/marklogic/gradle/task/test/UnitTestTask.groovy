@@ -14,11 +14,13 @@ import org.gradle.api.GradleException
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.Optional
 import org.gradle.api.tasks.TaskAction
+import org.gradle.work.DisableCachingByDefault
 
 /**
  * Task for running test suites found by the marklogic-unit-test framework.
  * Tries to mirror "gradle test" in a reasonable way.
  */
+@DisableCachingByDefault(because = "Runs tests against a live MarkLogic server")
 class UnitTestTask extends MarkLogicTask {
 
 	@Input

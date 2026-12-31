@@ -28,6 +28,11 @@ dependencies {
 	}
 }
 
+// Gradle 9.4 and later enable strict validation by default for published plugins.
+tasks.named("validatePlugins") {
+	enableStricterValidation = true
+}
+
 gradlePlugin {
   website = 'https://www.marklogic.com/'
   vcsUrl = 'https://github.com/marklogic/ml-gradle.git'
